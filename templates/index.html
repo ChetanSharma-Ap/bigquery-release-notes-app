@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Hub</title>
+    <meta name="description" content="Stay updated with the latest Google Cloud BigQuery release notes and updates. Select and share to Twitter/X instantly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="glowing-orb" id="orb-1"></div>
+    <div class="glowing-orb" id="orb-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar / Tweet Composer -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-database logo-icon"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Release Hub</h1>
+                    <p class="subtitle">Real-time Updates & Social Sharing</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate spinner-icon" id="refresh-spinner"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Left Panel: Feed -->
+            <section class="feed-section">
+                <div class="section-header">
+                    <h2>Latest Updates</h2>
+                    <span class="badge" id="update-count">0 Updates</span>
+                </div>
+                <div class="feed-container" id="feed-container">
+                    <!-- Shimmer / Loading State -->
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Tweeter & Detail -->
+            <section class="detail-section">
+                <div class="glass-panel tweet-composer-panel" id="composer-panel">
+                    <div class="composer-header">
+                        <h3><i class="fa-brands fa-x-twitter"></i> Tweet Composer</h3>
+                        <p class="panel-desc">Select an update on the left or highlight text to draft a tweet.</p>
+                    </div>
+                    
+                    <div class="selected-note-preview" id="selected-preview">
+                        <p class="placeholder-text">Select a release card to begin composing.</p>
+                    </div>
+
+                    <div class="tweet-box-container">
+                        <textarea id="tweet-textarea" placeholder="What's happening? Compose your update here..." maxlength="280"></textarea>
+                        <div class="tweet-actions">
+                            <span class="char-counter" id="char-counter">280</span>
+                            <button id="tweet-btn" class="btn btn-tweet" disabled>
+                                <i class="fa-brands fa-x-twitter"></i> Post to X
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Tweet Button for highlighted text selection -->
+    <button id="floating-tweet-btn" class="floating-btn" style="display: none;">
+        <i class="fa-brands fa-x-twitter"></i> Tweet Selection
+    </button>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
