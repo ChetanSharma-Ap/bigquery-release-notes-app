@@ -10,9 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const charCounter = document.getElementById('char-counter');
     const tweetBtn = document.getElementById('tweet-btn');
     const floatingTweetBtn = document.getElementById('floating-tweet-btn');
-    
-    // थीम टॉगल बटन का रेफरेंस
     const toggleButton = document.getElementById('theme-toggle');
+    const exportCsvBtn = document.getElementById('export-csv-btn');
+    const toastNotification = document.getElementById('toast-notification');
+    const toastMessage = document.getElementById('toast-message');
 
     let allReleases = [];
     let selectedRelease = null;
@@ -22,6 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Refresh button listener
     refreshBtn.addEventListener('click', fetchReleases);
+    
+    // Export CSV button listener
+    exportCsvBtn.addEventListener('click', exportToCSV);
 
     // Character counter listener
     tweetTextarea.addEventListener('input', updateCharCount);
@@ -91,13 +95,25 @@ document.addEventListener('DOMContentLoaded', () => {
             const textContent = tempDiv.textContent || tempDiv.innerText || '';
 
             card.innerHTML = `
-                <div class="card-meta">
-                    <span class="card-date"><i class="fa-regular fa-calendar"></i> ${release.date}</span>
-                    <span class="card-type">BigQuery</span>
+                <div class="card-header">
+                    <div class="card-meta">
+                        <span class="card-date"><i class="fa-regular fa-calendar"></i> ${release.date}</span>
+                        <span class="card-type">BigQuery</span>
+                    </div>
+                    <button class="card-copy-btn" title="Copy to clipboard">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
                 </div>
                 <h3 class="card-title">${release.title}</h3>
                 <div class="card-body">${textContent}</div>
             `;
+
+            // Add copy button listener
+            const copyBtn = card.querySelector('.card-copy-btn');
+            copyBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering card selection
+                copyToClipboard(release);
+            });
 
             card.addEventListener('click', () => selectCard(index, card));
             feedContainer.appendChild(card);
@@ -197,4 +213,83 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         floatingTweetBtn.style.display = 'none';
     });
+
+    // Copy to Clipboard Function
+    function copyToClipboard(release) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = release.content;
+        const plainText = tempDiv.textContent || tempDiv.innerText || '';
+        
+        const textToCopy = `${release.title}\n${release.date}\n\n${plainText}\n\nLink: ${release.link}`;
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            showToast('Copied to clipboard!');
+        }).catch(() => {
+            // Fallback for older browsers
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Copied to clipboard!');
+        });
+    }
+
+    // Toast Notification Function
+    function showToast(message) {
+        toastMessage.textContent = message;
+        toastNotification.style.display = 'flex';
+        
+        setTimeout(() => {
+            toastNotification.style.display = 'none';
+        }, 3000);
+    }
+
+    // Export to CSV Function
+    function exportToCSV() {
+        if (allReleases.length === 0) {
+            showToast('No releases to export!');
+            return;
+        }
+
+        // CSV Headers
+        const headers = ['Date', 'Title', 'Content', 'Link'];
+        
+        // Format data for CSV
+        const csvData = allReleases.map(release => {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = release.content;
+            const plainText = (tempDiv.textContent || tempDiv.innerText || '').replace(/"/g, '""'); // Escape quotes
+            
+            return [
+                release.date,
+                release.title.replace(/"/g, '""'),
+                plainText.replace(/\n/g, ' ').substring(0, 200), // Truncate content for CSV
+                release.link
+            ];
+        });
+
+        // Create CSV string
+        let csvContent = headers.join(',') + '\n';
+        csvData.forEach(row => {
+            csvContent += row.map(cell => `"${cell}"`).join(',') + '\n';
+        });
+
+        // Create blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        
+        const timestamp = new Date().toISOString().split('T')[0];
+        link.setAttribute('href', url);
+        link.setAttribute('download', `bigquery-releases-${timestamp}.csv`);
+        link.style.visibility = 'hidden';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        showToast(`Exported ${allReleases.length} releases to CSV!`);
+    }
 });

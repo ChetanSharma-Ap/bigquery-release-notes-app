@@ -36,9 +36,12 @@
                     <i class="fa-solid fa-arrows-rotate spinner-icon" id="refresh-spinner"></i>
                     <span>Refresh Feed</span>
                 </button>
-<button id="theme-toggle" class="btn btn-secondary" style="margin-left: 10px;">
-    <i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme
-</button>
+                <button id="export-csv-btn" class="btn btn-secondary" style="margin-left: 10px;">
+                    <i class="fa-solid fa-download"></i> Export CSV
+                </button>
+                <button id="theme-toggle" class="btn btn-secondary" style="margin-left: 10px;">
+                    <i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme
+                </button>
             </div>
         </header>
 
@@ -87,6 +90,12 @@
     <button id="floating-tweet-btn" class="floating-btn" style="display: none;">
         <i class="fa-brands fa-x-twitter"></i> Tweet Selection
     </button>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="toast-notification" style="display: none;">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
 
     <!-- Custom JS -->
     <script src="{{ url_for('static', filename='main.js') }}"></script>

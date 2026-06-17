@@ -264,12 +264,47 @@ body:not(.dark-mode) .glowing-orb {
     background: var(--accent-blue);
 }
 
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
 .card-meta {
     display: flex;
     justify-content: space-between;
     margin-bottom: 0.75rem;
     font-size: 0.8rem;
     color: var(--text-muted);
+    flex: 1;
+}
+
+.card-copy-btn {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: var(--accent-blue);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+}
+
+.card-copy-btn:hover {
+    background: rgba(59, 130, 246, 0.25);
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: scale(1.1);
+}
+
+.card-copy-btn:active {
+    transform: scale(0.95);
 }
 
 .card-date {
@@ -459,6 +494,20 @@ body:not(.dark-mode) .glowing-orb {
     box-shadow: none;
 }
 
+.btn-secondary {
+    background: rgba(107, 114, 128, 0.2);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(107, 114, 128, 0.3);
+    border-color: var(--glass-hover-border);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
 /* Spinner and Animations */
 .spinner-icon {
     transition: transform 0.5s ease;
@@ -515,4 +564,52 @@ body:not(.dark-mode) .glowing-orb {
 @keyframes shimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
+}
+
+/* Toast Notification Styles */
+.toast-notification {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(34, 197, 94, 0.95);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(34, 197, 94, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    z-index: 999;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    animation: slideUp 0.3s ease-out;
+}
+
+.toast-notification i {
+    font-size: 1.2rem;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Dark mode specific styles for components */
+body.dark-mode .card-copy-btn {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+body.dark-mode .card-copy-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
 }
