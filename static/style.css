@@ -1,4 +1,37 @@
 :root {
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* Light Mode Variables (Default) */
+body {
+    --bg-primary: #f3f4f6;
+    --bg-secondary: rgba(255, 255, 255, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-hover-border: rgba(0, 0, 0, 0.15);
+    --accent-blue: #2563eb;
+    --accent-glow: rgba(37, 99, 235, 0.2);
+    --accent-twitter: #1d9bf0;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --input-bg: rgba(0, 0, 0, 0.04);
+    --shimmer-grad-1: rgba(0, 0, 0, 0.03);
+    --shimmer-grad-2: rgba(0, 0, 0, 0.08);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+    
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
     --bg-primary: #0b0f19;
     --bg-secondary: rgba(17, 24, 39, 0.7);
     --glass-bg: rgba(255, 255, 255, 0.03);
@@ -9,25 +42,24 @@
     --accent-twitter: #1d9bf0;
     --text-main: #f3f4f6;
     --text-muted: #9ca3af;
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --input-bg: rgba(0, 0, 0, 0.25);
+    --shimmer-grad-1: rgba(255, 255, 255, 0.03);
+    --shimmer-grad-2: rgba(255, 255, 255, 0.08);
     --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --transition-speed: 0.3s;
+}
+
+body:not(.dark-mode) .stars {
+    opacity: 0.03;
+}
+
+body:not(.dark-mode) .glowing-orb {
+    opacity: 0.12;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-body {
-    background-color: var(--bg-primary);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
 }
 
 /* Background Glowing Orbs & Stars */

@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const charCounter = document.getElementById('char-counter');
     const tweetBtn = document.getElementById('tweet-btn');
     const floatingTweetBtn = document.getElementById('floating-tweet-btn');
+    
+    // थीम टॉगल बटन का रेफरेंस
+    const toggleButton = document.getElementById('theme-toggle');
 
     let allReleases = [];
     let selectedRelease = null;
@@ -32,13 +35,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // थीम टॉगल फंक्शनलिटी (DOMContentLoaded के अंदर)
+    if (toggleButton) {
+        toggleButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+    }
+
     // Main fetch function
     async function fetchReleases() {
-        // Start spinner animation
         refreshSpinner.classList.add('spinning');
         refreshBtn.disabled = true;
         
-        // Show shimmer cards if loading first time or refreshing
         feedContainer.innerHTML = `
             <div class="shimmer-card"></div>
             <div class="shimmer-card"></div>
@@ -78,7 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'release-card';
             card.dataset.index = index;
 
-            // HTML parser to strip tags for the card body snippet
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = release.content;
             const textContent = tempDiv.textContent || tempDiv.innerText || '';
@@ -98,14 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function selectCard(index, cardElement) {
-        // Clear previous selections
         document.querySelectorAll('.release-card').forEach(el => el.classList.remove('selected'));
-        
-        // Mark selected
         cardElement.classList.add('selected');
         selectedRelease = allReleases[index];
 
-        // Update preview
         selectedPreview.innerHTML = `
             <div style="font-weight: 700; margin-bottom: 0.5rem; color: var(--accent-blue);">
                 ${selectedRelease.date} - ${selectedRelease.title}
@@ -113,23 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <div>${selectedRelease.content}</div>
         `;
 
-        // Generate draft Tweet
-        // Title + link (standardize text and fit to 280 chars)
         const dateStr = selectedRelease.date;
         const title = selectedRelease.title;
         const link = selectedRelease.link || 'https://cloud.google.com/bigquery';
         
-        // Strip html for draft snippet
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = selectedRelease.content;
         let plainText = tempDiv.textContent || tempDiv.innerText || '';
         plainText = plainText.replace(/\s+/g, ' ').trim();
         
-        // Format: [BigQuery Update] Title: Preview... Link #BigQuery
         const prefix = `BigQuery Update (${dateStr}): ${title} - `;
         const suffix = `\n\nRead more: ${link} #BigQuery #GCP`;
         
-        const maxSnippetLen = 280 - prefix.length - suffix.length - 5; // buffer
+        const maxSnippetLen = 280 - prefix.length - suffix.length - 5;
         let snippet = plainText;
         if (snippet.length > maxSnippetLen) {
             snippet = snippet.substring(0, maxSnippetLen) + '...';
@@ -144,7 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const remaining = 280 - currentLength;
         charCounter.textContent = remaining;
 
-        // Visual alerts
         charCounter.classList.remove('warning', 'danger');
         if (remaining <= 20 && remaining > 0) {
             charCounter.classList.add('warning');
@@ -152,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
             charCounter.classList.add('danger');
         }
 
-        // Disable tweet btn if empty or too long
         tweetBtn.disabled = (currentLength === 0 || remaining < 0);
     }
 
@@ -165,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // Highlighting / Selection Tweet action
     document.addEventListener('selectionchange', () => {
         const selection = window.getSelection();
         const selectedText = selection.toString().trim();
@@ -174,7 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const range = selection.getRangeAt(0);
             const rect = range.getBoundingClientRect();
 
-            // Set positioning and display button near highlighting
             floatingTweetBtn.style.display = 'flex';
             floatingTweetBtn.style.top = `${window.scrollY + rect.top - 40}px`;
             floatingTweetBtn.style.left = `${window.scrollX + rect.left + (rect.width / 2) - 60}px`;
@@ -188,9 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectedText = selection.toString().trim();
         
         if (selectedText) {
-            // Populate tweet composer
             const hashtag = " #BigQuery #GCP";
-            const maxLen = 280 - hashtag.length - 15; // buffer
+            const maxLen = 280 - hashtag.length - 15;
             let tweetText = selectedText;
             if (tweetText.length > maxLen) {
                 tweetText = tweetText.substring(0, maxLen) + '...';
@@ -198,11 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             tweetTextarea.value = `"${tweetText}"${hashtag}`;
             updateCharCount();
-            
-            // Focus on textarea
             tweetTextarea.focus();
-            
-            // Scroll composer into view if mobile/small screen
             composerPanel.scrollIntoView({ behavior: 'smooth' });
         }
         floatingTweetBtn.style.display = 'none';
